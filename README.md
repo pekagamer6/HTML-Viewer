@@ -1,2 +1,3 @@
 # HTML-Viewer
-For those who want to test and learn to code html.
+This was made entirely with AI, for those who want to learn how to code HTML in real time.
+This page is in Spanish, but you can change the language with google translate.
