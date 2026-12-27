@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia Total HTML/CSS</title>
+    <style>
+        :root {
+            --negro-total: #000000;
+            --negro-panel: #0a0a0a;
+            --verde-neon: #00ff88;
+            --texto: #ffffff;
+            --border: #222;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            background-color: var(--negro-total);
+            color: var(--texto);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 10px 20px;
+            background: var(--negro-panel);
+            border-bottom: 1px solid var(--verde-neon);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main {
+            display: flex;
+            flex: 1;
+            padding: 5px;
+            gap: 5px;
+            overflow: hidden;
+        }
+
+        .panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--negro-panel);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        .panel-title {
+            padding: 5px;
+            font-size: 10px;
+            color: var(--verde-neon);
+            text-align: center;
+            background: #111;
+            text-transform: uppercase;
+        }
+
+        textarea {
+            flex: 1;
+            background: transparent;
+            color: #76e1fe;
+            border: none;
+            padding: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            resize: none;
+            outline: none;
+        }
+
+        iframe {
+            flex: 1;
+            background: white;
+            border: none;
+        }
+
+        #error-msg {
+            background: #300;
+            color: #f99;
+            padding: 5px;
+            font-size: 11px;
+            display: none;
+        }
+
+        .btn-help {
+            padding: 8px 16px;
+            background: var(--verde-neon);
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Modal / Guía GIGANTE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #0f0f0f;
+            width: 95%;
+            max-width: 1200px;
+            max-height: 90vh;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--verde-neon);
+            overflow-y: auto;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; }
+        th, td { text-align: left; padding: 8px; border-bottom: 1px solid #222; }
+        th { color: var(--verde-neon); background: #111; }
+        code { color: #ff79c6; background: #222; padding: 2px 4px; border-radius: 3px; font-family: monospace; }
+        h3 { color: var(--verde-neon); border-bottom: 1px solid #333; padding-bottom: 5px; margin-top: 20px; }
+        .desc { color: #aaa; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div><strong>HTML</strong> <span style="color:var(--verde-neon)">MASTER</span></div>
+    <button class="btn-help" onclick="showHelp(true)">ENCICLOPEDIA HTML/CSS</button>
+</header>
+
+<div class="main">
+    <div class="panel">
+        <div class="panel-title">EDITOR</div>
+        <textarea id="code-in" oninput="run()" spellcheck="false">
+<style>
+  /* 1. RESET Y BODY: Fondo gradiente y quitar bordes */
+  body { 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e1e1e, #333);
+    color: white;
+    min-height: 100vh;
+  }
+
+  /* 2. FRAME HEADER REAL */
+  .main-header {
+    background-color: rgba(0,0,0,0.8);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--verde-neon);
+    margin: 0;
+  }
+
+  /* 3. EJEMPLO REAL DE DIV Y MARGIN */
+  .caja-master {
+    width: 80%;
+    margin: 30px auto; /* Centrado */
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+
+  /* 4. ANIMACION HOVER */
+  .boton-animado {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .boton-animado:hover {
+    background-color: #00ff88;
+    color: black;
+    transform: scale(1.1);
+  }
+</style>
+
+<div class="main-header">
+  <h1>Enciclopedia Web</h1>
+</div>
+
+<div class="caja-master">
+  <h2>Texto Normal</h2>
+  <p>Esto es un párrafo. Puedes usar <b>negrita</b> o <i>cursiva</i>.</p>
+  
+  <hr>
+  
+  <h2>Imagen y Botón</h2>
+  <img src="https://via.placeholder.com/150" style="border-radius:10px;">
+  <br><br>
+  <button class="boton-animado" onclick="alert('Botón Funcionando')">
+    Click Aquí
+  </button>
+</div>
+        </textarea>
+        <div id="error-msg"></div>
+    </div>
+    <div class="panel">
+        <div class="panel-title">VISTA</div>
+        <iframe id="code-out"></iframe>
+    </div>
+</div>
+
+<div class="modal" id="modal-help" onclick="showHelp(false)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h2>📖 Enciclopedia Total de Funciones</h2>
+        
+        <h3>1. Texto y Estilos Básicos</h3>
+        <table>
+            <tr><th>Elemento/Propiedad</th><th>Uso/Para qué sirve</th><th>Ejemplo</th></tr>
+            <tr><td><code>&lt;p&gt;</code></td><td>Párrafo de texto</td><td><code>&lt;p&gt;Texto&lt;/p&gt;</code></td></tr>
+            <tr><td><code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code></td><td>Títulos (h1 es más grande)</td><td><code>&lt;h1&gt;Título&lt;/h1&gt;</code></td></tr>
+            <tr><td><code>&lt;b&gt;</code> / <code>&lt;i&gt;</code></td><td>Negrita / Cursiva</td><td><code>&lt;b&gt;Negrita&lt;/b&gt;</code></td></tr>
+            <tr><td><code>color</code></td><td>Cambiar color de texto</td><td><code>style="color: blue;"</code></td></tr>
+            <tr><td><code>font-size</code></td><td>Tamaño de texto</td><td><code>style="font-size: 20px;"</code></td></tr>
+            <tr><td><code>font-family</code></td><td>Tipo de letra</td><td><code>style="font-family: Arial;"</code></td></tr>
+        </table>
+        
+        
+
+        <h3>2. Frames, DIVs y Bordes</h3>
+        <table>
+            <tr><th>Propiedad</th><th>Uso/Para qué sirve</th><th>Ejemplo</th></tr>
+            <tr><td><code>&lt;div&gt;</code></td><td>Crear una caja/contenedor</td><td><code>&lt;div&gt;...&lt;/div&gt;</code></td></tr>
+            <tr><td><code>border</code></td><td>Añadir borde (frame)</td><td><code>style="border: 2px solid black;"</code></td></tr>
+            <tr><td><code>background</code></td><td>Color o gradiente de fondo</td><td><code>style="background: red;"</code></td></tr>
+            <tr><td><code>border-radius</code></td><td>Redondear esquinas</td><td><code>style="border-radius: 10px;"</code></td></tr>
+            <tr><td><code>width</code> / <code>height</code></td><td>Tamaño de la caja</td><td><code>style="width: 100px; height: 100px;"</code></td></tr>
+            <tr><td><code>overflow</code></td><td>Barra de scroll (slidebar)</td><td><code>style="overflow: scroll;"</code></td></tr>
+        </table>
+        
+        
+
+        <h3>3. Estructura y Espaciado (Margenes Reales)</h3>
+        <table>
+            <tr><th>Objetivo</th><th>Código / Propiedad</th><th>Dónde ponerlo</th><th>Ejemplo</th></tr>
+            <tr><td>Contenedor Principal</td><td><code>&lt;body&gt;</code></td><td>Etiqueta principal</td><td><code>&lt;body&gt;...&lt;/body&gt;</code></td></tr>
+            <tr><td>Quitar bordes blancos</td><td><code>margin: 0;</code></td><td>En <code>body { }</code></td><td><code>body { margin: 0; }</code></td></tr>
+            <tr><td>Separar del borde</td><td><code>margin: 20px;</code></td><td>En la caja</td><td><code>.caja { margin: 20px; }</code></td></tr>
+            <tr><td>Centrar una caja</td><td><code>margin: auto;</code></td><td>En la caja, requiere width</td><td><code>.caja { width: 50%; margin: auto; }</code></td></tr>
+            <tr><td>Espacio interno</td><td><code>padding: 20px;</code></td><td>En la caja</td><td><code>.caja { padding: 20px; }</code></td></tr>
+        </table>
+
+        <h3>4. Imágenes y Botones</h3>
+        <table>
+            <tr><th>Elemento</th><th>Uso/Para qué sirve</th><th>Ejemplo</th></tr>
+            <tr><td><code>&lt;img&gt;</code></td><td>Insertar imagen</td><td><code>&lt;img src="url"&gt;</code></td></tr>
+            <tr><td><code>&lt;button&gt;</code></td><td>Crear botón</td><td><code>&lt;button&gt;Click&lt;/button&gt;</code></td></tr>
+            <tr><td><code>onclick</code></td><td>Función del botón</td><td><code>&lt;button onclick="alert('!')"&gt;</code></td></tr>
+            <tr><td>Boton Imagen</td><td>Usar CSS en botón</td><td><code>&lt;button style="background: url(img.jpg);"&gt;</code></td></tr>
+        </table>
+
+        <h3>5. Animaciones y Diseño Avanzado</h3>
+        <table>
+            <tr><th>Propiedad</th><th>Uso/Para qué sirve</th><th>Ejemplo</th></tr>
+            <tr><td><code>linear-gradient</code></td><td>Crear fondos de color suave</td><td><code>background: linear-gradient(red, blue);</code></td></tr>
+            <tr><td><code>:hover</code></td><td>Acción al pasar el mouse</td><td><code>.elemento:hover { ... }</code></td></tr>
+            <tr><td><code>transition</code></td><td>Suavizar cambios de diseño</td><td><code>transition: 0.3s;</code></td></tr>
+            <tr><td><code>transform</code></td><td>Mover o agrandar al pasar mouse</td><td><code>transform: scale(1.1);</code></td></tr>
+        </table>
+        
+        
+
+        <p style="text-align: center; color: var(--verde-neon); margin-top: 15px;">[ Click fuera para cerrar ]</p>
+    </div>
+</div>
+
+<script>
+    function run() {
+        const input = document.getElementById('code-in').value;
+        const output = document.getElementById('code-out');
+        const err = document.getElementById('error-msg');
+        
+        try {
+            const doc = output.contentDocument || output.contentWindow.document;
+            doc.open();
+            doc.write(input);
+            doc.close();
+
+            const tagsIn = (input.match(/<[a-zA-Z]+/g) || []).length;
+            const tagsOut = (input.match(/<\/[a-zA-Z]+/g) || []).length;
+            
+            err.style.display = (tagsIn !== tagsOut) ? "block" : "none";
+            err.innerText = "⚠️ Error: Falta cerrar una etiqueta </>";
+        } catch (e) {
+            err.style.display = "block";
+            err.innerText = "Error crítico: " + e.message;
+        }
+    }
+
+    function showHelp(status) {
+        document.getElementById('modal-help').style.display = status ? 'flex' : 'none';
+    }
+    
+    run();
+</script>
+
+</body>
+</html>
